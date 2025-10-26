@@ -12,9 +12,9 @@ public class PenghitunganHariFrame extends javax.swing.JFrame {
     /**
      * Creates new form PenghitunganHariFrame
      */
-    public PenghitunganHariFrame() {
-        initComponents();
-    }
+public PenghitunganHariFrame() {
+    initComponents();
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -25,17 +25,268 @@ public class PenghitunganHariFrame extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jScrollPane2 = new javax.swing.JScrollPane();
+        PanelUtama = new javax.swing.JPanel();
+        jPanel1 = new javax.swing.JPanel();
+        lblJudul = new javax.swing.JLabel();
+        jPanel2 = new javax.swing.JPanel();
+        lblInput = new javax.swing.JLabel();
+        lblPilihBulan = new javax.swing.JLabel();
+        cmbBulan = new javax.swing.JComboBox<>();
+        lblMasukkanTahun = new javax.swing.JLabel();
+        spinnerTahun = new javax.swing.JSpinner();
+        btnHitung = new javax.swing.JButton();
+        jPanel3 = new javax.swing.JPanel();
+        lblPilihDariKalender = new javax.swing.JLabel();
+        jCalendar = new com.toedter.calendar.JCalendar();
+        jPanel4 = new javax.swing.JPanel();
+        lblHasil = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        txtHasil = new javax.swing.JTextArea();
+        jPanel5 = new javax.swing.JPanel();
+        lblHitung = new javax.swing.JLabel();
+        lblTanggalAwal = new javax.swing.JLabel();
+        lblTanggalAkhir = new javax.swing.JLabel();
+        jDateChooser1 = new com.toedter.calendar.JDateChooser();
+        jDateChooser2 = new com.toedter.calendar.JDateChooser();
+        btnHitungSelisih = new javax.swing.JButton();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Aplikasi Penghitungan Hari");
+
+        PanelUtama.setLayout(new javax.swing.BoxLayout(PanelUtama, javax.swing.BoxLayout.Y_AXIS));
+
+        jPanel1.setBackground(new java.awt.Color(0, 102, 255));
+
+        lblJudul.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblJudul.setForeground(new java.awt.Color(255, 255, 255));
+        lblJudul.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/calendar.png"))); // NOI18N
+        lblJudul.setText(" APLIKASI PERHITUNGAN HARI");
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(89, 89, 89)
+                .addComponent(lblJudul)
+                .addContainerGap(109, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(lblJudul, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        PanelUtama.add(jPanel1);
+
+        jPanel2.setBackground(new java.awt.Color(204, 255, 255));
+
+        lblInput.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblInput.setForeground(new java.awt.Color(0, 0, 0));
+        lblInput.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/calculator.png"))); // NOI18N
+        lblInput.setText("Input Bulan & Tahun");
+
+        lblPilihBulan.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblPilihBulan.setForeground(new java.awt.Color(51, 51, 51));
+        lblPilihBulan.setText("Pilih Bulan:");
+
+        cmbBulan.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember" }));
+
+        lblMasukkanTahun.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblMasukkanTahun.setForeground(new java.awt.Color(0, 0, 0));
+        lblMasukkanTahun.setText("Masukkan Tahun:");
+
+        spinnerTahun.setModel(new javax.swing.SpinnerNumberModel(2024, 1900, 2100, 1));
+
+        btnHitung.setBackground(new java.awt.Color(0, 102, 255));
+        btnHitung.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnHitung.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/calculator (1).png"))); // NOI18N
+        btnHitung.setText("Hitung Jumlah Hari");
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(28, 28, 28)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblInput)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblMasukkanTahun)
+                            .addComponent(lblPilihBulan))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnHitung, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(cmbBulan, 0, 326, Short.MAX_VALUE)
+                                .addComponent(spinnerTahun)))))
+                .addContainerGap(26, Short.MAX_VALUE))
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(19, 19, 19)
+                .addComponent(lblInput)
+                .addGap(18, 18, 18)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblPilihBulan)
+                    .addComponent(cmbBulan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(24, 24, 24)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblMasukkanTahun)
+                    .addComponent(spinnerTahun, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(30, 30, 30)
+                .addComponent(btnHitung)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        PanelUtama.add(jPanel2);
+
+        jPanel3.setBackground(new java.awt.Color(204, 255, 255));
+
+        lblPilihDariKalender.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblPilihDariKalender.setForeground(new java.awt.Color(0, 0, 0));
+        lblPilihDariKalender.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/calenda1.png"))); // NOI18N
+        lblPilihDariKalender.setText("Pilih Dari Kalender");
+
+        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
+        jPanel3.setLayout(jPanel3Layout);
+        jPanel3Layout.setHorizontalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGap(29, 29, 29)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jCalendar, javax.swing.GroupLayout.PREFERRED_SIZE, 441, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblPilihDariKalender))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel3Layout.setVerticalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGap(26, 26, 26)
+                .addComponent(lblPilihDariKalender)
+                .addGap(18, 18, 18)
+                .addComponent(jCalendar, javax.swing.GroupLayout.PREFERRED_SIZE, 197, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        PanelUtama.add(jPanel3);
+
+        jPanel4.setBackground(new java.awt.Color(204, 255, 255));
+
+        lblHasil.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblHasil.setForeground(new java.awt.Color(0, 0, 0));
+        lblHasil.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/result.png"))); // NOI18N
+        lblHasil.setText("Hasil Perhitungan");
+
+        txtHasil.setEditable(false);
+        txtHasil.setColumns(20);
+        txtHasil.setRows(6);
+        jScrollPane1.setViewportView(txtHasil);
+
+        jPanel5.setBackground(new java.awt.Color(204, 255, 255));
+
+        lblHitung.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblHitung.setForeground(new java.awt.Color(0, 0, 0));
+        lblHitung.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/arrow.png"))); // NOI18N
+        lblHitung.setText("Hitung Selisih Hari");
+
+        lblTanggalAwal.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblTanggalAwal.setForeground(new java.awt.Color(0, 0, 0));
+        lblTanggalAwal.setText("Tanggal Awal:");
+
+        lblTanggalAkhir.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblTanggalAkhir.setForeground(new java.awt.Color(0, 0, 0));
+        lblTanggalAkhir.setText("Tanggal Akhir:");
+
+        btnHitungSelisih.setBackground(new java.awt.Color(0, 102, 255));
+        btnHitungSelisih.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnHitungSelisih.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/arrow.png"))); // NOI18N
+        btnHitungSelisih.setText("Hitung Selisih Hari");
+
+        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
+        jPanel5.setLayout(jPanel5Layout);
+        jPanel5Layout.setHorizontalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addGap(19, 19, 19)
+                        .addComponent(lblHitung))
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addGap(37, 37, 37)
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblTanggalAwal)
+                            .addComponent(lblTanggalAkhir))
+                        .addGap(29, 29, 29)
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnHitungSelisih)
+                            .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(jDateChooser1, javax.swing.GroupLayout.DEFAULT_SIZE, 318, Short.MAX_VALUE)
+                                .addComponent(jDateChooser2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
+                .addContainerGap(30, Short.MAX_VALUE))
+        );
+        jPanel5Layout.setVerticalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addGap(15, 15, 15)
+                .addComponent(lblHitung)
+                .addGap(18, 18, 18)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblTanggalAwal)
+                    .addComponent(jDateChooser1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblTanggalAkhir)
+                    .addComponent(jDateChooser2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(35, 35, 35)
+                .addComponent(btnHitungSelisih)
+                .addContainerGap(64, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
+        jPanel4.setLayout(jPanel4Layout);
+        jPanel4Layout.setHorizontalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addGap(31, 31, 31)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 437, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblHasil))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
+        jPanel4Layout.setVerticalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addGap(25, 25, 25)
+                .addComponent(lblHasil)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 177, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(101, Short.MAX_VALUE))
+        );
+
+        PanelUtama.add(jPanel4);
+
+        jScrollPane2.setViewportView(PanelUtama);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(jScrollPane2)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addComponent(jScrollPane2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 1078, Short.MAX_VALUE)
         );
 
         pack();
@@ -77,5 +328,30 @@ public class PenghitunganHariFrame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel PanelUtama;
+    private javax.swing.JButton btnHitung;
+    private javax.swing.JButton btnHitungSelisih;
+    private javax.swing.JComboBox<String> cmbBulan;
+    private com.toedter.calendar.JCalendar jCalendar;
+    private com.toedter.calendar.JDateChooser jDateChooser1;
+    private com.toedter.calendar.JDateChooser jDateChooser2;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
+    private javax.swing.JPanel jPanel5;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JLabel lblHasil;
+    private javax.swing.JLabel lblHitung;
+    private javax.swing.JLabel lblInput;
+    private javax.swing.JLabel lblJudul;
+    private javax.swing.JLabel lblMasukkanTahun;
+    private javax.swing.JLabel lblPilihBulan;
+    private javax.swing.JLabel lblPilihDariKalender;
+    private javax.swing.JLabel lblTanggalAkhir;
+    private javax.swing.JLabel lblTanggalAwal;
+    private javax.swing.JSpinner spinnerTahun;
+    private javax.swing.JTextArea txtHasil;
     // End of variables declaration//GEN-END:variables
 }
