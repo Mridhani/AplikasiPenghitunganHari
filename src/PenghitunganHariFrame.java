@@ -1,3 +1,9 @@
+import java.time.LocalDate;
+import java.time.YearMonth;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
+import java.util.Calendar;
+import javax.swing.JOptionPane;
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -14,6 +20,20 @@ public class PenghitunganHariFrame extends javax.swing.JFrame {
      */
 public PenghitunganHariFrame() {
     initComponents();
+    setLocationRelativeTo(null);
+    initializeValues();
+}
+private void initializeValues() {
+    // Set tahun default
+    spinnerTahun.setValue(LocalDate.now().getYear());
+    
+    // Set bulan default
+    cmbBulan.setSelectedIndex(LocalDate.now().getMonthValue() - 1);
+    
+    // Set JCalendar ke tanggal sekarang
+    jCalendar.setDate(new java.util.Date());
+    jDataChooserAwal.setDate(new java.util.Date());
+    jDataChooserAkhir.setDate(new java.util.Date());
 }
 
     /**
@@ -47,9 +67,11 @@ public PenghitunganHariFrame() {
         lblHitung = new javax.swing.JLabel();
         lblTanggalAwal = new javax.swing.JLabel();
         lblTanggalAkhir = new javax.swing.JLabel();
-        jDateChooser1 = new com.toedter.calendar.JDateChooser();
-        jDateChooser2 = new com.toedter.calendar.JDateChooser();
+        jDataChooserAwal = new com.toedter.calendar.JDateChooser();
+        jDataChooserAkhir = new com.toedter.calendar.JDateChooser();
         btnHitungSelisih = new javax.swing.JButton();
+        btnReset = new javax.swing.JButton();
+        btnKeluar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Aplikasi Penghitungan Hari");
@@ -93,18 +115,28 @@ public PenghitunganHariFrame() {
         lblPilihBulan.setForeground(new java.awt.Color(51, 51, 51));
         lblPilihBulan.setText("Pilih Bulan:");
 
-        cmbBulan.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember" }));
+        cmbBulan.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "January", "Februar", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" }));
 
         lblMasukkanTahun.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblMasukkanTahun.setForeground(new java.awt.Color(0, 0, 0));
         lblMasukkanTahun.setText("Masukkan Tahun:");
 
         spinnerTahun.setModel(new javax.swing.SpinnerNumberModel(2024, 1900, 2100, 1));
+        spinnerTahun.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                spinnerTahunStateChanged(evt);
+            }
+        });
 
         btnHitung.setBackground(new java.awt.Color(0, 102, 255));
         btnHitung.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnHitung.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/calculator (1).png"))); // NOI18N
         btnHitung.setText("Hitung Jumlah Hari");
+        btnHitung.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnHitungActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -152,6 +184,12 @@ public PenghitunganHariFrame() {
         lblPilihDariKalender.setForeground(new java.awt.Color(0, 0, 0));
         lblPilihDariKalender.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/calenda1.png"))); // NOI18N
         lblPilihDariKalender.setText("Pilih Dari Kalender");
+
+        jCalendar.addPropertyChangeListener(new java.beans.PropertyChangeListener() {
+            public void propertyChange(java.beans.PropertyChangeEvent evt) {
+                jCalendarPropertyChange(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -207,6 +245,30 @@ public PenghitunganHariFrame() {
         btnHitungSelisih.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnHitungSelisih.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/arrow.png"))); // NOI18N
         btnHitungSelisih.setText("Hitung Selisih Hari");
+        btnHitungSelisih.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnHitungSelisihActionPerformed(evt);
+            }
+        });
+
+        btnReset.setBackground(new java.awt.Color(255, 102, 102));
+        btnReset.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnReset.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/Hapus.png"))); // NOI18N
+        btnReset.setText("Reset");
+        btnReset.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnResetActionPerformed(evt);
+            }
+        });
+
+        btnKeluar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/logout.png"))); // NOI18N
+        btnKeluar.setText("Keluar");
+        btnKeluar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnKeluarActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
@@ -214,6 +276,11 @@ public PenghitunganHariFrame() {
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel5Layout.createSequentialGroup()
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addGap(105, 105, 105)
+                        .addComponent(btnReset)
+                        .addGap(82, 82, 82)
+                        .addComponent(btnKeluar))
                     .addGroup(jPanel5Layout.createSequentialGroup()
                         .addGap(19, 19, 19)
                         .addComponent(lblHitung))
@@ -226,8 +293,8 @@ public PenghitunganHariFrame() {
                         .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(btnHitungSelisih)
                             .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(jDateChooser1, javax.swing.GroupLayout.DEFAULT_SIZE, 318, Short.MAX_VALUE)
-                                .addComponent(jDateChooser2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
+                                .addComponent(jDataChooserAwal, javax.swing.GroupLayout.DEFAULT_SIZE, 318, Short.MAX_VALUE)
+                                .addComponent(jDataChooserAkhir, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
                 .addContainerGap(30, Short.MAX_VALUE))
         );
         jPanel5Layout.setVerticalGroup(
@@ -238,14 +305,18 @@ public PenghitunganHariFrame() {
                 .addGap(18, 18, 18)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblTanggalAwal)
-                    .addComponent(jDateChooser1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jDataChooserAwal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblTanggalAkhir)
-                    .addComponent(jDateChooser2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jDataChooserAkhir, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(35, 35, 35)
                 .addComponent(btnHitungSelisih)
-                .addContainerGap(64, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 30, Short.MAX_VALUE)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnReset)
+                    .addComponent(btnKeluar))
+                .addGap(17, 17, 17))
         );
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
@@ -292,6 +363,139 @@ public PenghitunganHariFrame() {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void spinnerTahunStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spinnerTahunStateChanged
+        // TODO add your handling code here:
+        int tahun = (Integer) spinnerTahun.getValue();
+        Calendar cal = jCalendar.getCalendar();
+        cal.set(Calendar.YEAR, tahun);
+        jCalendar.setCalendar(cal);
+    }//GEN-LAST:event_spinnerTahunStateChanged
+
+    private void btnHitungActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHitungActionPerformed
+        // TODO add your handling code here:
+        try {
+            // Ambil bulan dan tahun
+            int bulan = cmbBulan.getSelectedIndex() + 1; // +1 karena index dimulai dari 0
+            int tahun = (Integer) spinnerTahun.getValue();
+
+            // Gunakan YearMonth untuk perhitungan
+            YearMonth yearMonth = YearMonth.of(tahun, bulan);
+            int jumlahHari = yearMonth.lengthOfMonth();
+
+            // Dapatkan hari pertama dan terakhir
+            LocalDate hariPertama = yearMonth.atDay(1);
+            LocalDate hariTerakhir = yearMonth.atEndOfMonth();
+
+            // Format tanggal
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("EEEE, dd MMMM yyyy");
+
+            // Cek tahun kabisat
+            boolean kabisat = yearMonth.isLeapYear();
+            String infoKabisat = kabisat ? "Ya" : "Tidak";
+
+            // Tampilkan hasil
+            String hasil = "=== HASIL PERHITUNGAN ===\n\n";
+            hasil += "Bulan/Tahun: " + cmbBulan.getSelectedItem() + " " + tahun + "\n\n";
+            hasil += "Jumlah Hari: " + jumlahHari + " hari\n\n";
+            hasil += "Tahun Kabisat: " + infoKabisat + "\n\n";
+            hasil += "Hari Pertama:\n" + hariPertama.format(formatter) + "\n\n";
+            hasil += "Hari Terakhir:\n" + hariTerakhir.format(formatter);
+
+            txtHasil.setText(hasil);
+
+        } catch (Exception e) {
+            txtHasil.setText("Error: " + e.getMessage());
+        }
+    }//GEN-LAST:event_btnHitungActionPerformed
+
+    private void jCalendarPropertyChange(java.beans.PropertyChangeEvent evt) {//GEN-FIRST:event_jCalendarPropertyChange
+        // TODO add your handling code here:
+       if ("calendar".equals(evt.getPropertyName())) {
+            Calendar cal = jCalendar.getCalendar();
+            int bulan = cal.get(Calendar.MONTH);
+            int tahun = cal.get(Calendar.YEAR);
+
+            // Sinkronisasi ke ComboBox dan Spinner
+            cmbBulan.setSelectedIndex(bulan);
+            spinnerTahun.setValue(tahun);
+        }
+    }//GEN-LAST:event_jCalendarPropertyChange
+
+    private void btnHitungSelisihActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHitungSelisihActionPerformed
+        // TODO add your handling code here:
+        try {
+            // Ambil tanggal dari kedua JCalendar
+            Calendar calAwal = jDataChooserAwal.getCalendar();
+            Calendar calAkhir = jDataChooserAkhir.getCalendar();
+
+            // Konversi ke LocalDate
+            LocalDate tanggalAwal = LocalDate.of(
+                calAwal.get(Calendar.YEAR),
+                calAwal.get(Calendar.MONTH) + 1,
+                calAwal.get(Calendar.DAY_OF_MONTH)
+            );
+
+            LocalDate tanggalAkhir = LocalDate.of(
+                calAkhir.get(Calendar.YEAR),
+                calAkhir.get(Calendar.MONTH) + 1,
+                calAkhir.get(Calendar.DAY_OF_MONTH)
+            );
+
+                   // Hitung selisih hari
+            long selisihHari = ChronoUnit.DAYS.between(tanggalAwal, tanggalAkhir);
+
+            // Format tanggal
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd MMMM yyyy");
+
+            // Tampilkan hasil
+            String hasil = "=== PERHITUNGAN SELISIH HARI ===\n\n";
+            hasil += "Tanggal Awal: " + tanggalAwal.format(formatter) + "\n\n";
+            hasil += "Tanggal Akhir: " + tanggalAkhir.format(formatter) + "\n\n";
+            hasil += "Selisih Hari: " + Math.abs(selisihHari) + " hari\n\n";
+
+            if (selisihHari > 0) {
+                hasil += "(Tanggal akhir lebih besar)";
+            } else if (selisihHari < 0) {
+                hasil += "(Tanggal awal lebih besar)";
+            } else {
+                hasil += "(Kedua tanggal sama)";
+            }
+
+            txtHasil.setText(hasil);
+        
+        } catch (Exception e) {
+            txtHasil.setText("Error: " + e.getMessage());
+        }
+    }//GEN-LAST:event_btnHitungSelisihActionPerformed
+
+    private void btnResetActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnResetActionPerformed
+        // TODO add your handling code here:
+        txtHasil.setText("");
+
+        JOptionPane.showMessageDialog(this, 
+            "Hasil Berhasil direset!", 
+            "Reset Berhasil", 
+            JOptionPane.INFORMATION_MESSAGE);
+    }//GEN-LAST:event_btnResetActionPerformed
+
+    private void btnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKeluarActionPerformed
+        // TODO add your handling code here:
+        int pilihan = JOptionPane.showConfirmDialog(
+            this,
+            "Apakah Anda yakin ingin keluar dari aplikasi?",
+            "Konfirmasi Keluar",
+            JOptionPane.YES_NO_OPTION,
+            JOptionPane.QUESTION_MESSAGE
+        );
+
+        if (pilihan == JOptionPane.YES_OPTION) {
+            JOptionPane.showMessageDialog(this, "Terima kasih telah menggunakan aplikasi ini!");
+            System.exit(0); // keluar jika pengguna memilih "Ya"
+        } else {
+            // jika memilih "Tidak", tidak melakukan apa-apa
+        }
+    }//GEN-LAST:event_btnKeluarActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -331,10 +535,12 @@ public PenghitunganHariFrame() {
     private javax.swing.JPanel PanelUtama;
     private javax.swing.JButton btnHitung;
     private javax.swing.JButton btnHitungSelisih;
+    private javax.swing.JButton btnKeluar;
+    private javax.swing.JButton btnReset;
     private javax.swing.JComboBox<String> cmbBulan;
     private com.toedter.calendar.JCalendar jCalendar;
-    private com.toedter.calendar.JDateChooser jDateChooser1;
-    private com.toedter.calendar.JDateChooser jDateChooser2;
+    private com.toedter.calendar.JDateChooser jDataChooserAkhir;
+    private com.toedter.calendar.JDateChooser jDataChooserAwal;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
